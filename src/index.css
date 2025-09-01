@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --primary: 240 70% 50%;
+    --accent: 170 70% 45%;
+    --bg: 240 70% 98%;
+    --surface: 240 70% 99%;
+    --text-primary: 240 50% 15%;
+    --text-secondary: 240 50% 40%;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: hsl(var(--bg));
+    color: hsl(var(--text-primary));
+    margin: 0;
+    padding: 0;
+  }
+
+  button {
+    cursor: pointer;
+    transition: all 0.15s ease-in-out;
+  }
+
+  button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply px-4 py-2 rounded-md font-medium transition-all duration-150 ease-in-out;
+  }
+
+  .btn-primary {
+    @apply bg-primary text-white hover:opacity-90;
+  }
+
+  .btn-secondary {
+    @apply bg-gray-200 text-gray-800 hover:bg-gray-300;
+  }
+
+  .btn-outline {
+    @apply border border-gray-300 text-gray-700 hover:bg-gray-50;
+  }
+
+  .btn-ghost {
+    @apply text-gray-600 hover:bg-gray-100;
+  }
+
+  .card {
+    @apply bg-surface rounded-lg shadow-card p-6;
+  }
+
+  .input {
+    @apply w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent;
+  }
+}
